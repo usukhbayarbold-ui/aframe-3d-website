@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Frame 3D Website</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+</head>
+<body>
+    <a-scene fog="type: linear; color: #1a2a3a; far: 50; near: 1">
+        <!-- wait indefinitely for local assets -->
+        <a-assets timeout="0">
+            <img id="sky" src="https://cdn.aframe.io/examples/ui/sample-image.gif" alt="sky" crossorigin="anonymous">
+            <img id="clothTex" src="fabric.jpg" alt="cloth texture">
+            <img id="woodTex" src="wood.jpg" alt="wood texture">
+        </a-assets>
+
+        <!-- Sky -->
+        <a-sky color="#1a2a3a"></a-sky>
+
+        <!-- Lighting -->
+        <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
+        <a-light type="directional" color="#e8f4ff" intensity="0.5" position="5 10 7"></a-light>
+
+        <!-- Ground (snowy) -->
+        <a-plane id="ground" position="0 0 0" rotation="-90 0 0" width="40" height="40" color="#f0f8ff" roughness="0.9"></a-plane>
+
+        <!-- Mountains -->
+        <a-entity id="mountains">
+            <!-- Left mountain -->
+            <a-cone position="-12 4 -3" radius-bottom="8" radius-top="0.5" height="12" color="#6b5d4f" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Right mountain -->
+            <a-cone position="12 3 -5" radius-bottom="7" radius-top="0.8" height="10" color="#7d6e5e" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Far left mountain -->
+            <a-cone position="-15 3 -10" radius-bottom="6" radius-top="1.5" height="9" color="#6b5d4f" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Far right mountain -->
+            <a-cone position="15 2 -8" radius-bottom="5" radius-top="1" height="8" color="#7d6e5e" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Extra left mountain -->
+            <a-cone position="-18 3 -5" radius-bottom="5" radius-top="1.2" height="8" color="#5a4d3f" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Extra right mountain -->
+            <a-cone position="18 2 -6" radius-bottom="6" radius-top="0.8" height="9" color="#6b5d4f" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Back left mountain -->
+            <a-cone position="-10 4 -15" radius-bottom="7" radius-top="1" height="11" color="#7d6e5e" segments-height="32" segments-radial="32"></a-cone>
+            <!-- Back right mountain -->
+            <a-cone position="10 3 -14" radius-bottom="6" radius-top="1.3" height="9" color="#6b5d4f" segments-height="32" segments-radial="32"></a-cone>
+        </a-entity>
+
+        <!-- Snow coverage on mountains -->
+        <a-plane position="-12 9 -2" rotation="-30 0 0" width="14" height="10" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="12 8 -4" rotation="-28 0 0" width="12" height="9" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="-15 8 -9" rotation="-32 0 0" width="10" height="8" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="15 7 -7" rotation="-30 0 0" width="9" height="7" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="-18 8 -4" rotation="-30 0 0" width="10" height="8" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="18 7 -5" rotation="-29 0 0" width="11" height="9" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="-10 9 -14" rotation="-31 0 0" width="12" height="10" color="#ffffff" opacity="0.8"></a-plane>
+        <a-plane position="10 8 -13" rotation="-30 0 0" width="10" height="8" color="#ffffff" opacity="0.8"></a-plane>
+
+        <!-- Snowy River (under boat) -->
+        <a-plane id="river" position="0 0.05 0" rotation="-90 0 0" width="8" height="40" color="#c0d8e8" metalness="0.6" roughness="0.4"></a-plane>
+
+        <!-- Boat -->
+        <a-entity id="boat" position="0 0.5 -3" animation="property: position; from: 0 0.5 -3; to: 0 0.7 -3; dur: 3000; dir: alternate; loop: true">
+            <a-box position="0 0 0" width="2" height="0.6" depth="3.5" color="#8b4513"></a-box>
+            <a-box position="0 0.35 0" width="1.8" height="0.3" depth="3.2" color="#a0522d"></a-box>
+            
+            <!-- Fisherman -->
+            <a-entity id="fisherman" position="0 1.2 -0.5" animation="property: rotation; from: 0 0 0; to: 0 0 2; dur: 4000; dir: alternate; loop: true">
+                <a-cylinder position="0 0 0" radius="0.25" height="0.8" color="#8b6f47"></a-cylinder>
+                <a-sphere position="0 0.65 0" radius="0.22" color="#d4a574"></a-sphere>
+                <a-cone position="0 0.95 0" radius-bottom="0.35" radius-top="0.2" height="0.4" color="#d4af6a"></a-cone>
+                <a-cylinder position="0 0.78 0" radius="0.35" height="0.1" color="#c4a06a" opacity="0.9"></a-cylinder>
+                <a-box position="0 0.2 0" width="0.6" height="0.7" depth="0.5"
+                       material="shader: standard; src: #clothTex; repeat: 1 2; metalness: 0; roughness: 1; color: #4a6741; opacity: 0.95"></a-box>
+                <a-cylinder position="-0.35 0.3 0" radius="0.1" height="0.6" rotation="0 0 20" color="#d4a574"></a-cylinder>
+                <a-cylinder position="0.35 0.3 0" radius="0.1" height="0.6" rotation="0 0 -20" color="#d4a574"></a-cylinder>
+                <a-cylinder position="0.5 0.4 0.6" radius="0.04" height="2.5" rotation="0 0 -35" color="#654321"></a-cylinder>
+                <a-sphere position="0.8 -0.8 1.2" radius="0.08" color="#c0a080"></a-sphere>
+            </a-entity>
+        </a-entity>
+
+        <!-- Snow Particles -->
+        <a-entity id="snow-particles">
+            <!-- Row 1 -->
+            <a-sphere position="-10 8 0" radius="0.08" color="#ffffff" opacity="0.6" animation="property: position; from: -10 8 0; to: -10 -2 0; dur: 8000; loop: true"></a-sphere>
+            <a-sphere position="-5 9 2" radius="0.06" color="#ffffff" opacity="0.7" animation="property: position; from: -5 9 2; to: -5 -2 2; dur: 9000; loop: true"></a-sphere>
+            <a-sphere position="0 8.5 1" radius="0.07" color="#ffffff" opacity="0.65" animation="property: position; from: 0 8.5 1; to: 0 -2 1; dur: 8500; loop: true"></a-sphere>
+            <a-sphere position="5 9.5 -1" radius="0.05" color="#ffffff" opacity="0.75" animation="property: position; from: 5 9.5 -1; to: 5 -2 -1; dur: 9500; loop: true"></a-sphere>
+            <a-sphere position="10 8 -2" radius="0.06" color="#ffffff" opacity="0.6" animation="property: position; from: 10 8 -2; to: 10 -2 -2; dur: 8800; loop: true"></a-sphere>
+            
+            <!-- Row 2 -->
+            <a-sphere position="-8 7 3" radius="0.07" color="#ffffff" opacity="0.5" animation="property: position; from: -8 7 3; to: -8 -2 3; dur: 9200; loop: true"></a-sphere>
+            <a-sphere position="-3 8.2 -2" radius="0.06" color="#ffffff" opacity="0.68" animation="property: position; from: -3 8.2 -2; to: -3 -2 -2; dur: 8600; loop: true"></a-sphere>
+            <a-sphere position="3 9 0" radius="0.08" color="#ffffff" opacity="0.55" animation="property: position; from: 3 9 0; to: 3 -2 0; dur: 9300; loop: true"></a-sphere>
+            <a-sphere position="8 8.5 2" radius="0.05" color="#ffffff" opacity="0.72" animation="property: position; from: 8 8.5 2; to: 8 -2 2; dur: 8900; loop: true"></a-sphere>
+            <a-sphere position="-12 9.5 -3" radius="0.07" color="#ffffff" opacity="0.6" animation="property: position; from: -12 9.5 -3; to: -12 -2 -3; dur: 9100; loop: true"></a-sphere>
+        </a-entity>
+
+        <!-- Camera -->
+        <a-camera position="0 2 6" look-controls></a-camera>
+    </a-scene>
+</body>
+</html>

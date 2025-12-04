@@ -1,0 +1,25 @@
+{
+  "name": "aframe-3d-website",
+  "version": "1.0.0",
+  "description": "A 3D website built using A-Frame.",
+  "main": "src/scripts/app.js",
+  "scripts": {
+    "start": "http-server public",
+    "build": "echo 'Build step not defined'",
+    "test": "echo 'No tests defined'"
+  },
+  "keywords": [
+    "A-Frame",
+    "3D",
+    "Web",
+    "VR"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "aframe": "^1.2.0"
+  },
+  "devDependencies": {
+    "http-server": "^0.12.3"
+  }
+}
